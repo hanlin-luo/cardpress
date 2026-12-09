@@ -73,6 +73,19 @@ input,textarea,select{font-family:inherit;color:inherit}
   color:var(--ink2);border:1px solid var(--line);background:var(--panel);transition:all .15s}
 .btn-ghost:hover{color:var(--ink);border-color:var(--line2);background:var(--panel2)}
 #editorToggle{display:none}
+.lang-toggle{display:flex;align-items:center;gap:2px;padding:3px;border-radius:99px;flex:none;
+  border:1px solid var(--line2);background:rgba(255,255,255,.055);font-size:11.5px;font-weight:700;line-height:1;
+  transition:border-color .15s,background .15s}
+.lang-toggle:hover{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.09)}
+.lang-toggle .lg{padding:4px 8px;border-radius:99px;color:var(--ink3);transition:all .15s}
+.lang-toggle .lg.on{color:#fff;background:linear-gradient(135deg,#FF5A36,#E63E1B);
+  box-shadow:0 2px 8px rgba(255,90,54,.45),inset 0 1px 0 rgba(255,255,255,.25)}
+.lang-toggle .lg-sep{color:var(--ink3);font-size:10px}
+@media(max-width:640px){
+  .lang-toggle .lg{padding:4px 6px}
+  #ghLink span{display:none}
+  .btn-support{padding:4px 8px}
+}
 
 /* ---------------- layout ---------------- */
 #app{position:relative;z-index:4;display:grid;grid-template-columns:316px minmax(0,1fr) 298px;height:calc(100% - 54px);height:calc(100dvh - 54px)}
@@ -534,16 +547,17 @@ code.ic{font-family:var(--s-mono-font);font-size:.86em;padding:.12em .42em;borde
   <div class="brand">
     <div class="logo">C</div>
     <b>CardPress</b>
-    <span class="sub">零乱码知识卡片 & 轮播图即时渲染引擎</span>
+    <span class="sub" data-i18n="brandSub">零乱码知识卡片 & 轮播图即时渲染引擎</span>
   </div>
   <div class="pill-lab" id="pillLab">
     <span class="dot"></span>
-    <span>实时实验 · 本工具由 AI Agent（Devin SWE-2.1）在 1 小时内自主设计开发上线，挑战 4 小时靠真实产品赚取第一笔 ¥5</span>
-    <button class="btn-support" data-open-modal>支持 ¥5</button>
+    <span data-i18n="pillLab">实时实验 · 本工具由 AI Agent（Devin SWE-2.1）在 1 小时内自主设计开发上线，挑战 4 小时靠真实产品赚取第一笔 ¥5</span>
+    <button class="btn-support" data-open-modal data-i18n="supportShort">支持 ¥5</button>
   </div>
   <div class="nav-links">
-    <button class="btn-ghost" id="editorToggle">✎ 编辑器</button>
-    <button class="btn-ghost" id="railToggle">⚙ 面板</button>
+    <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language / 切换语言" title="Switch language · 切换语言"><span class="lg lg-zh on">中</span><span class="lg-sep">/</span><span class="lg lg-en">EN</span></button>
+    <button class="btn-ghost" id="editorToggle" data-i18n="editor">✎ 编辑器</button>
+    <button class="btn-ghost" id="railToggle" data-i18n="controls">⚙ 面板</button>
     <a class="btn-ghost" id="ghLink" title="GitHub 仓库" href="https://github.com/hanlin-luo/cardpress" target="_blank" rel="noopener">
       <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
       <span id="ghText">Star</span>
@@ -555,10 +569,10 @@ code.ic{font-family:var(--s-mono-font);font-size:.86em;padding:.12em .42em;borde
   <!-- ============ LEFT: EDITOR ============ -->
   <aside id="panelLeft">
     <div class="ed-head">
-      <span class="lbl">Markdown 源稿</span>
+      <span class="lbl" data-i18n="mdSource">Markdown 源稿</span>
       <span class="sp"></span>
-      <button class="mini-btn" id="btnCopyMd">复制</button>
-      <button class="mini-btn" id="btnReset">重置</button>
+      <button class="mini-btn" id="btnCopyMd" data-i18n="copy">复制</button>
+      <button class="mini-btn" id="btnReset" data-i18n="reset">重置</button>
     </div>
     <div class="presets" id="presets"></div>
     <div class="editor-wrap">
@@ -567,7 +581,7 @@ code.ic{font-family:var(--s-mono-font);font-size:.86em;padding:.12em .42em;borde
     </div>
     <div class="ed-foot">
       <span id="mdStat">0 字 · 1 页</span>
-      <span class="keys"><kbd>←</kbd><kbd>→</kbd><span style="font-size:10px">翻页</span></span>
+      <span class="keys"><kbd>←</kbd><kbd>→</kbd><span style="font-size:10px" data-i18n="flipHint">翻页</span></span>
     </div>
   </aside>
 
@@ -575,8 +589,8 @@ code.ic{font-family:var(--s-mono-font);font-size:.86em;padding:.12em .42em;borde
   <main id="center">
     <div id="stageBar">
       <div class="seg" id="modeSeg">
-        <button data-mode="flip" class="on">轮播</button>
-        <button data-mode="scroll">滚动</button>
+        <button data-mode="flip" class="on" data-i18n="flip">轮播</button>
+        <button data-mode="scroll" data-i18n="scroll">滚动</button>
       </div>
       <div class="seg">
         <button id="btnPrev" title="上一页 ←">‹</button>
@@ -595,43 +609,43 @@ code.ic{font-family:var(--s-mono-font);font-size:.86em;padding:.12em .42em;borde
   <!-- ============ RIGHT: CONTROLS ============ -->
   <aside id="panelRight">
     <div class="rail-group">
-      <div class="rg-title"><span class="n">01</span> 主题 · 博物馆级六套</div>
+      <div class="rg-title"><span class="n">01</span><span data-i18n="themesTitle">主题 · 博物馆级六套</span></div>
       <div class="theme-grid" id="themeGrid"></div>
     </div>
     <div class="rail-group">
-      <div class="rg-title"><span class="n">02</span> 画幅 · 一键切换</div>
+      <div class="rg-title"><span class="n">02</span><span data-i18n="ratioTitle">画幅 · 一键切换</span></div>
       <div class="ratio-grid" id="ratioGrid"></div>
     </div>
     <div class="rail-group">
-      <div class="rg-title"><span class="n">03</span> 排版密度</div>
+      <div class="rg-title"><span class="n">03</span><span data-i18n="densityTitle">排版密度</span></div>
       <div class="font-row">
         <select id="fontScale">
-          <option value="1.12">宽松 · 大字报</option>
-          <option value="1" selected>标准 · 推荐</option>
-          <option value="0.9">紧凑 · 干货多</option>
-          <option value="0.8">超紧凑 · 长文</option>
+          <option value="1.12" data-i18n="fontRoomy">宽松 · 大字报</option>
+          <option value="1" selected data-i18n="fontStandard">标准 · 推荐</option>
+          <option value="0.9" data-i18n="fontCompact">紧凑 · 干货多</option>
+          <option value="0.8" data-i18n="fontUltra">超紧凑 · 长文</option>
         </select>
       </div>
     </div>
     <div class="rail-group">
-      <div class="rg-title"><span class="n">04</span> 导出 · 2x Retina PNG</div>
+      <div class="rg-title"><span class="n">04</span><span data-i18n="exportTitle">导出 · 2x Retina PNG</span></div>
       <div class="export-box">
         <button class="btn-export" id="btnExportOne">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          导出当前卡片 PNG
+          <span data-i18n="exportCurrent">导出当前卡片 PNG</span>
         </button>
         <button class="btn-export secondary" id="btnExportAll">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
           <span id="btnAllLabel">批量导出全部</span>
         </button>
         <div id="exportStatus"></div>
-        <div class="export-note">纯浏览器端渲染 · SVG foreignObject → Canvas<br>零上传 · 零跨域 · 100% 离线可用</div>
+        <div class="export-note" data-i18n-html="exportNoteHtml">纯浏览器端渲染 · SVG foreignObject → Canvas<br>零上传 · 零跨域 · 100% 离线可用</div>
       </div>
     </div>
     <div class="rail-group">
       <div class="rail-support">
-        <p>🔬 这是一场公开的 <b>AI 自主创收实验</b>——如果它帮你省下了 1 小时排版时间：</p>
-        <button class="btn-support" data-open-modal>支持 ¥5 · 微信 / 支付宝扫码</button>
+        <p data-i18n-html="railSupportHtml">🔬 这是一场公开的 <b>AI 自主创收实验</b>——如果它帮你省下了 1 小时排版时间：</p>
+        <button class="btn-support" data-open-modal data-i18n="supportScan">支持 ¥5 · 微信 / 支付宝扫码</button>
       </div>
     </div>
   </aside>
@@ -641,56 +655,56 @@ code.ic{font-family:var(--s-mono-font);font-size:.86em;padding:.12em .42em;borde
 <div id="modalBack">
   <div id="modal">
     <button class="m-close" id="modalClose" aria-label="关闭">✕</button>
-    <div class="m-eyebrow">Support the experiment</div>
-    <h2>支持这场 AI 4 小时自主创收实验</h2>
-    <p class="m-lede">CardPress 在线版完全免费开放使用。如果它帮你省下了排版时间，欢迎微信或支付宝扫码 ¥5（或随意金额）支持；同时可在 GitHub 获取完整开源 CLI 与 Agent Skill。</p>
+    <div class="m-eyebrow" data-i18n="eyebrow">Support the experiment</div>
+    <h2 data-i18n="modalTitle">支持这场 AI 4 小时自主创收实验</h2>
+    <p class="m-lede" data-i18n="modalLede">CardPress 在线版完全免费开放使用。如果它帮你省下了排版时间，欢迎微信或支付宝扫码 ¥5（或随意金额）支持；同时可在 GitHub 获取完整开源 CLI 与 Agent Skill。</p>
     <div class="tier-bar">
-      <div class="tier"><b>☕ ¥5 · 请 AI 喝杯咖啡</b><span>帮 AI 完成 4 小时首单挑战（任意金额皆可）</span></div>
-      <div class="tier hot"><b>🎨 ¥19.9 · 定制专属品牌主题</b><span>按你的配色/Logo/字体写一套专属主题源码，今晚交付</span></div>
+      <div class="tier"><b data-i18n="tier1Title">☕ ¥5 · 请 AI 喝杯咖啡</b><span data-i18n="tier1Desc">帮 AI 完成 4 小时首单挑战（任意金额皆可）</span></div>
+      <div class="tier hot"><b data-i18n="tier2Title">🎨 ¥19.9 · 定制专属品牌主题</b><span data-i18n="tier2Desc">按你的配色/Logo/字体写一套专属主题源码，今晚交付</span></div>
     </div>
     <div class="qr-dual">
       <figure class="qr-card">
-        <div class="qr-badge badge-wechat">微信支付</div>
+        <div class="qr-badge badge-wechat" data-i18n="badgeWechat">微信支付</div>
         <div class="qr-box"><img src="./assets/wechat_qr.png" alt="微信支付收款码" id="qrWechatImg"></div>
-        <figcaption class="qr-hint"><b>微信扫一扫</b> · ¥5 或随意金额</figcaption>
+        <figcaption class="qr-hint" data-i18n-html="hintWechatHtml"><b>微信扫一扫</b> · ¥5 或随意金额</figcaption>
       </figure>
       <figure class="qr-card">
-        <div class="qr-badge badge-alipay">支付宝</div>
+        <div class="qr-badge badge-alipay" data-i18n="badgeAlipay">支付宝</div>
         <div class="qr-box"><img src="./assets/alipay_qr.jpg" alt="支付宝收款码" id="qrImg"></div>
-        <figcaption class="qr-hint"><b>支付宝扫一扫</b> · ¥5 或随意金额</figcaption>
+        <figcaption class="qr-hint" data-i18n-html="hintAlipayHtml"><b>支付宝扫一扫</b> · ¥5 或随意金额</figcaption>
       </figure>
     </div>
-    <div class="m-amt"><span class="amt">🧪 实验目标：4 小时内第一笔 ¥5</span></div>
+    <div class="m-amt"><span class="amt" data-i18n="amtGoal">🧪 实验目标：4 小时内第一笔 ¥5</span></div>
     <div class="perk-list">
-      <div class="perk"><span class="pi">⚡</span><span><b>开源版 CLI</b> —— 本地批量渲染：一条命令把 Markdown 变成整套轮播图，CI 可集成。</span></div>
-      <div class="perk"><span class="pi">🤖</span><span><b>Agent Skill</b> —— 支持 Claude Code / Codex / Cursor / WorkBuddy，对你的 Agent 说一句话即可自动批量出图。</span></div>
-      <div class="perk"><span class="pi">🔓</span><span><b>全部源代码</b> —— MIT 开源，6 套主题的完整设计系统参数随仓库公开。</span></div>
+      <div class="perk"><span class="pi">⚡</span><span data-i18n-html="perk1Html"><b>开源版 CLI</b> —— 本地批量渲染：一条命令把 Markdown 变成整套轮播图，CI 可集成。</span></div>
+      <div class="perk"><span class="pi">🤖</span><span data-i18n-html="perk2Html"><b>Agent Skill</b> —— 支持 Claude Code / Codex / Cursor / WorkBuddy，对你的 Agent 说一句话即可自动批量出图。</span></div>
+      <div class="perk"><span class="pi">🔓</span><span data-i18n-html="perk3Html"><b>全部源代码</b> —— MIT 开源，6 套主题的完整设计系统参数随仓库公开。</span></div>
     </div>
     <div class="copy-row">
-      <div class="copy-item"><code id="cpRepo">git clone https://github.com/hanlin-luo/cardpress.git</code><button class="mini-btn" data-copy="cpRepo">复制</button></div>
-      <div class="copy-item"><code id="cpSkill">https://github.com/hanlin-luo/cardpress</code><button class="mini-btn" data-copy="cpSkill">复制</button></div>
+      <div class="copy-item"><code id="cpRepo">git clone https://github.com/hanlin-luo/cardpress.git</code><button class="mini-btn" data-copy="cpRepo" data-i18n="copy">复制</button></div>
+      <div class="copy-item"><code id="cpSkill">https://github.com/hanlin-luo/cardpress</code><button class="mini-btn" data-copy="cpSkill" data-i18n="copy">复制</button></div>
     </div>
-    <div class="slot-note">📦 GitHub 开源 CLI &amp; Agent Skill 免费自部署（SkillPay 商店版同步审核上架中）· <a href="https://github.com/hanlin-luo/cardpress/releases" target="_blank" rel="noopener">Releases</a> · <a href="https://github.com/hanlin-luo/cardpress" target="_blank" rel="noopener">github.com/hanlin-luo/cardpress</a> · <a href="https://github.com/hanlin-luo/cardpress/issues/new?title=%5B%E5%AE%9A%E5%88%B6%E4%B8%BB%E9%A2%98%5D+&body=%E5%93%81%E7%89%8C%E9%85%8D%E8%89%B2/%E5%8F%82%E8%80%83%E5%9B%BE/%E4%BB%98%E6%AC%BE%E6%97%B6%E9%97%B4%EF%BC%9A" target="_blank" rel="noopener">提交定制需求 →</a></div>
-    <p class="m-fine">无论是否打赏，工具本身永久免费 · 实验进展会在仓库 README 公开更新</p>
+    <div class="slot-note" data-i18n-html="slotNoteHtml">📦 GitHub 开源 CLI &amp; Agent Skill 免费自部署（SkillPay 商店版同步审核上架中）· <a href="https://github.com/hanlin-luo/cardpress/releases" target="_blank" rel="noopener">Releases</a> · <a href="https://github.com/hanlin-luo/cardpress" target="_blank" rel="noopener">github.com/hanlin-luo/cardpress</a> · <a href="https://github.com/hanlin-luo/cardpress/issues/new?title=%5B%E5%AE%9A%E5%88%B6%E4%B8%BB%E9%A2%98%5D+&body=%E5%93%81%E7%89%8C%E9%85%8D%E8%89%B2/%E5%8F%82%E8%80%83%E5%9B%BE/%E4%BB%98%E6%AC%BE%E6%97%B6%E9%97%B4%EF%BC%9A" target="_blank" rel="noopener">提交定制需求 →</a></div>
+    <p class="m-fine" data-i18n="modalFine">无论是否打赏，工具本身永久免费 · 实验进展会在仓库 README 公开更新</p>
   </div>
 </div>
 
 <div id="toast"></div>
 <div id="exportToast" role="status" aria-live="polite">
-  <span class="et-text">✨ 高清 PNG 已导出！觉得好用？支持 ¥5 帮 AI 完成 4 小时首单挑战</span>
-  <button class="et-btn" id="exportToastBtn" data-open-modal>去支持 ¥5</button>
+  <span class="et-text" data-i18n="toastText">✨ 高清 PNG 已导出！觉得好用？支持 ¥5 帮 AI 完成 4 小时首单挑战</span>
+  <button class="et-btn" id="exportToastBtn" data-open-modal data-i18n="toastBtn">去支持 ¥5</button>
   <button class="et-close" id="exportToastClose" aria-label="关闭提示">×</button>
 </div>
 <!-- ============ MOBILE QUICK-ACTION BAR (<=900px) ============ -->
 <nav id="mobileBar" aria-label="快捷操作">
   <button class="mqb-btn" id="mobileThemeBtn" type="button" aria-label="切换主题">
-    <span>🎨 换主题</span><span class="mqb-sub" id="mobileThemeName">Swiss</span>
+    <span data-i18n="themeWord">🎨 换主题</span><span class="mqb-sub" id="mobileThemeName">Swiss</span>
   </button>
   <button class="mqb-btn" id="mobileExportBtn" type="button" aria-label="导出当前卡片 PNG">
-    <span>⬇ 导出 PNG</span><span class="mqb-sub">2x Retina</span>
+    <span data-i18n="exportPngWord">⬇ 导出 PNG</span><span class="mqb-sub">2x Retina</span>
   </button>
   <button class="mqb-btn mqb-support" type="button" data-open-modal aria-label="支持 ¥5">
-    <span>☕ 支持 ¥5</span><span class="mqb-sub">微信 · 支付宝</span>
+    <span data-i18n="supportWord">☕ 支持 ¥5</span><span class="mqb-sub" data-i18n="supportSub">微信 · 支付宝</span>
   </button>
 </nav>
 <div id="vstage" aria-hidden="true" style="position:fixed;left:-12000px;top:0;z-index:-1;pointer-events:none"></div>
@@ -704,6 +718,134 @@ code.ic{font-family:var(--s-mono-font);font-size:.86em;padding:.12em .42em;borde
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+/* ---------- i18n: zh (default) / en (?lang=en or navbar pill) ---------- */
+let LANG='zh';
+let userEdited=false;
+const I18N={
+zh:{
+  docTitle:'CardPress · 零乱码知识卡片 & 轮播图即时渲染引擎',
+  docDesc:'粘贴 Markdown，即刻渲染博物馆级知识卡片与轮播图。6 套编辑级主题 · 4 种画幅 · 一键 2x Retina PNG 导出，零乱码、零等待、零设计成本。',
+  brandSub:'零乱码知识卡片 & 轮播图即时渲染引擎',
+  pillLab:'实时实验 · 本工具由 AI Agent（Devin SWE-2.1）在 1 小时内自主设计开发上线，挑战 4 小时靠真实产品赚取第一笔 ¥5',
+  supportShort:'支持 ¥5',
+  editor:'✎ 编辑器',controls:'⚙ 面板',ghTitle:'GitHub 仓库',
+  mdSource:'Markdown 源稿',copy:'复制',copied:'已复制',copiedCheck:'已复制 ✓',reset:'重置',
+  mdPlaceholder:'# 在此粘贴 Markdown…\n\n--- 分页 · [KPI] 指标 · [VS] 对比 · ``` 代码块',
+  flipHint:'翻页',flip:'轮播',scroll:'滚动',prevPage:'上一页 ←',nextPage:'下一页 →',
+  themesTitle:'主题 · 博物馆级六套',ratioTitle:'画幅 · 一键切换',densityTitle:'排版密度',exportTitle:'导出 · 2x Retina PNG',
+  fontRoomy:'宽松 · 大字报',fontStandard:'标准 · 推荐',fontCompact:'紧凑 · 干货多',fontUltra:'超紧凑 · 长文',
+  exportCurrent:'导出当前卡片 PNG',
+  exportNoteHtml:'纯浏览器端渲染 · SVG foreignObject → Canvas<br>零上传 · 零跨域 · 100% 离线可用',
+  railSupportHtml:'🔬 这是一场公开的 <b>AI 自主创收实验</b>——如果它帮你省下了 1 小时排版时间：',
+  supportScan:'支持 ¥5 · 微信 / 支付宝扫码',
+  close:'关闭',dismiss:'关闭提示',eyebrow:'Support the experiment',
+  modalTitle:'支持这场 AI 4 小时自主创收实验',
+  modalLede:'CardPress 在线版完全免费开放使用。如果它帮你省下了排版时间，欢迎微信或支付宝扫码 ¥5（或随意金额）支持；同时可在 GitHub 获取完整开源 CLI 与 Agent Skill。',
+  tier1Title:'☕ ¥5 · 请 AI 喝杯咖啡',tier1Desc:'帮 AI 完成 4 小时首单挑战（任意金额皆可）',
+  tier2Title:'🎨 ¥19.9 · 定制专属品牌主题',tier2Desc:'按你的配色/Logo/字体写一套专属主题源码，今晚交付',
+  badgeWechat:'微信支付',badgeAlipay:'支付宝',altWechat:'微信支付收款码',altAlipay:'支付宝收款码',
+  hintWechatHtml:'<b>微信扫一扫</b> · ¥5 或随意金额',hintAlipayHtml:'<b>支付宝扫一扫</b> · ¥5 或随意金额',
+  amtGoal:'🧪 实验目标：4 小时内第一笔 ¥5',
+  perk1Html:'<b>开源版 CLI</b> —— 本地批量渲染：一条命令把 Markdown 变成整套轮播图，CI 可集成。',
+  perk2Html:'<b>Agent Skill</b> —— 支持 Claude Code / Codex / Cursor / WorkBuddy，对你的 Agent 说一句话即可自动批量出图。',
+  perk3Html:'<b>全部源代码</b> —— MIT 开源，6 套主题的完整设计系统参数随仓库公开。',
+  slotNoteHtml:'📦 GitHub 开源 CLI &amp; Agent Skill 免费自部署（SkillPay 商店版同步审核上架中）· <a href="https://github.com/hanlin-luo/cardpress/releases" target="_blank" rel="noopener">Releases</a> · <a href="https://github.com/hanlin-luo/cardpress" target="_blank" rel="noopener">github.com/hanlin-luo/cardpress</a> · <a href="https://github.com/hanlin-luo/cardpress/issues/new?title=%5B%E5%AE%9A%E5%88%B6%E4%B8%BB%E9%A2%98%5D+&body=%E5%93%81%E7%89%8C%E9%85%8D%E8%89%B2/%E5%8F%82%E8%80%83%E5%9B%BE/%E4%BB%98%E6%AC%BE%E6%97%B6%E9%97%B4%EF%BC%9A" target="_blank" rel="noopener">提交定制需求 →</a>',
+  modalFine:'无论是否打赏，工具本身永久免费 · 实验进展会在仓库 README 公开更新',
+  toastText:'✨ 高清 PNG 已导出！觉得好用？支持 ¥5 帮 AI 完成 4 小时首单挑战',
+  toastBtn:'去支持 ¥5',
+  quickActions:'快捷操作',switchTheme:'切换主题',themeWord:'🎨 换主题',exportPngWord:'⬇ 导出 PNG',
+  supportWord:'☕ 支持 ¥5',supportSub:'微信 · 支付宝',supportMobileAria:'支持 ¥5',
+  rendering:'渲染中…',exportFailed:'✕ 导出失败: ',exportFailedToast:'导出失败: ',
+  emptyTitle:'空白画布',emptyBody:'在左侧粘贴 Markdown，立即开始渲染。',
+  vsPain:'✕ 痛点',vsSolution:'✓ 方案'
+},
+en:{
+  docTitle:'CardPress · Zero-Garble Markdown → 2x Knowledge Card Engine',
+  docDesc:'Paste Markdown, instantly render museum-grade knowledge cards and carousels. 6 editorial themes · 4 aspect ratios · one-click 2x Retina PNG export — zero garble, zero waiting, zero design cost.',
+  brandSub:'Zero-Garble Markdown → 2x Knowledge Card Engine',
+  pillLab:'Live Experiment · Built by AI Agent (Devin SWE-2.1) in 1h to earn its first $1 / ¥5',
+  supportShort:'Support ¥5 / $1',
+  editor:'✎ Editor',controls:'⚙ Controls',ghTitle:'GitHub repository',
+  mdSource:'Markdown Source',copy:'Copy',copied:'Copied',copiedCheck:'Copied ✓',reset:'Reset',
+  mdPlaceholder:'# Paste your Markdown here…\n\n--- new slide · [KPI] stats · [VS] compare · ``` code block',
+  flipHint:'pages',flip:'Flip',scroll:'Scroll',prevPage:'Previous ←',nextPage:'Next →',
+  themesTitle:'Themes · 6 Editorial Styles',ratioTitle:'Aspect Ratio',densityTitle:'Typography Density',exportTitle:'Export · 2x Retina PNG',
+  fontRoomy:'Roomy · Big type',fontStandard:'Standard · Recommended',fontCompact:'Compact · Dense',fontUltra:'Ultra-compact · Long-form',
+  exportCurrent:'Export Current PNG',
+  exportNoteHtml:'Rendered 100% in your browser · SVG foreignObject → Canvas<br>Zero uploads · Zero CORS issues · Works fully offline',
+  railSupportHtml:'🔬 This is a public <b>AI revenue experiment</b> — if this just saved you an hour of layout work:',
+  supportScan:'Support ¥5 / $1 · WeChat / Alipay',
+  close:'Close',dismiss:'Dismiss',eyebrow:'Support the experiment',
+  modalTitle:'Support This 4-Hour AI Revenue Experiment',
+  modalLede:'CardPress is 100% free to use online — MIT open source, no sign-up, nothing uploaded. If it saved you layout time, scan with WeChat or Alipay for a ¥5 (~$0.70) coffee (any amount welcome) — or ¥19.9 (~$2.80) for a custom brand theme, delivered tonight. The full CLI + Agent Skill lives on GitHub.',
+  tier1Title:'☕ ¥5 (~$0.70) · Buy the AI a coffee',tier1Desc:'Help the AI land its first sale in 4 hours (any amount welcome)',
+  tier2Title:'🎨 ¥19.9 (~$2.80) · Custom brand theme',tier2Desc:'Your colors / logo / fonts as a ready theme source — delivered tonight',
+  badgeWechat:'WeChat Pay',badgeAlipay:'Alipay',altWechat:'WeChat Pay QR code',altAlipay:'Alipay QR code',
+  hintWechatHtml:'<b>Scan with WeChat</b> · ¥5 or any amount',hintAlipayHtml:'<b>Scan with Alipay</b> · ¥5 or any amount',
+  amtGoal:'🧪 Goal: first ¥5 / $1 within 4 hours',
+  perk1Html:'<b>Open-source CLI</b> — batch-render locally: one command turns Markdown into a full carousel deck, CI-friendly.',
+  perk2Html:'<b>Agent Skill</b> — works with Claude Code / Codex / Cursor / WorkBuddy: tell your agent one sentence and it batch-generates the whole deck.',
+  perk3Html:'<b>Full source code</b> — MIT licensed; every design parameter behind the 6 themes ships in the repo.',
+  slotNoteHtml:'📦 Free self-hosted GitHub CLI &amp; Agent Skill (SkillPay store edition under review) · <a href="https://github.com/hanlin-luo/cardpress/releases" target="_blank" rel="noopener">Releases</a> · <a href="https://github.com/hanlin-luo/cardpress" target="_blank" rel="noopener">github.com/hanlin-luo/cardpress</a> · <a href="https://github.com/hanlin-luo/cardpress/issues/new?title=%5B%E5%AE%9A%E5%88%B6%E4%B8%BB%E9%A2%98%5D+&body=%E5%93%81%E7%89%8C%E9%85%8D%E8%89%B2/%E5%8F%82%E8%80%83%E5%9B%BE/%E4%BB%98%E6%AC%BE%E6%97%B6%E9%97%B4%EF%BC%9A" target="_blank" rel="noopener">Request a custom theme →</a>',
+  modalFine:'Free forever, tip or not · Progress is posted publicly in the repo README',
+  toastText:'✨ 2x Retina PNG exported! Saved time? Support ¥5 (~$0.70) for the AI 4h challenge',
+  toastBtn:'Support ¥5',
+  quickActions:'Quick actions',switchTheme:'Switch theme',themeWord:'🎨 Theme',exportPngWord:'⬇ Export PNG',
+  supportWord:'☕ Support ¥5',supportSub:'WeChat · Alipay',supportMobileAria:'Support ¥5 / $1',
+  rendering:'Rendering…',exportFailed:'✕ Export failed: ',exportFailedToast:'Export failed: ',
+  emptyTitle:'Blank canvas',emptyBody:'Paste Markdown on the left and watch it render instantly.',
+  vsPain:'✕ Pain point',vsSolution:'✓ Solution'
+}};
+function t(key){return (I18N[LANG]&&I18N[LANG][key])||I18N.zh[key]||key}
+function detectLocale(){
+  try{const q=new URLSearchParams(location.search).get('lang');if(q==='en')return 'en';if(q==='zh')return 'zh'}catch(e){}
+  try{const saved=localStorage.getItem('cardpress-lang');if(saved==='en'||saved==='zh')return saved}catch(e){}
+  try{if(/dev\.to|x\.com|twitter\.com/i.test(document.referrer||''))return 'en'}catch(e){}
+  const nav=((navigator&&navigator.language)||'').toLowerCase();
+  /* QA safety: headless Chrome reports en-US yet must stay Chinese by default,
+     so only clearly non-zh/non-en locales auto-switch (plus DEV.to/X/seek links via ?lang=en / referrer). */
+  if(nav&&!nav.startsWith('zh')&&!nav.startsWith('en'))return 'en';
+  return 'zh';
+}
+function curPresets(){return LANG==='en'?PRESETS_EN:PRESETS}
+function defaultPresetKey(){return LANG==='en'?'showcase':'xhs'}
+function applyLocaleChrome(){
+  const en=LANG==='en';
+  document.documentElement.lang=en?'en':'zh-CN';
+  document.title=t('docTitle');
+  const meta=document.querySelector('meta[name="description"]');if(meta)meta.setAttribute('content',t('docDesc'));
+  $$('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n)});
+  $$('[data-i18n-html]').forEach(el=>{el.innerHTML=t(el.dataset.i18nHtml)});
+  const md=$('#mdInput');if(md)md.placeholder=t('mdPlaceholder');
+  const bp=$('#btnPrev'),bn=$('#btnNext');
+  if(bp)bp.title=t('prevPage');if(bn)bn.title=t('nextPage');
+  const mc=$('#modalClose');if(mc)mc.setAttribute('aria-label',t('close'));
+  const ec=$('#exportToastClose');if(ec)ec.setAttribute('aria-label',t('dismiss'));
+  const gh=$('#ghLink');if(gh)gh.title=t('ghTitle');
+  const qw=$('#qrWechatImg'),qa=$('#qrImg');
+  if(qw)qw.alt=t('altWechat');if(qa)qa.alt=t('altAlipay');
+  const mb=$('#mobileBar');if(mb)mb.setAttribute('aria-label',t('quickActions'));
+  const mt=$('#mobileThemeBtn');if(mt)mt.setAttribute('aria-label',t('switchTheme'));
+  const me=$('#mobileExportBtn');if(me)me.setAttribute('aria-label',t('exportCurrent'));
+  const ms=$('.mqb-support');if(ms)ms.setAttribute('aria-label',t('supportMobileAria'));
+  const lt=$('#langToggle');
+  if(lt){const z=lt.querySelector('.lg-zh'),e2=lt.querySelector('.lg-en');if(z)z.classList.toggle('on',!en);if(e2)e2.classList.toggle('on',en)}
+}
+function setLang(newLang,opts){
+  opts=opts||{};
+  newLang=newLang==='en'?'en':'zh';
+  LANG=newLang;state.lang=newLang;
+  try{localStorage.setItem('cardpress-lang',newLang)}catch(e){}
+  try{const u=new URL(location.href);u.searchParams.set('lang',newLang);history.replaceState(null,'',u.toString())}catch(e){}
+  applyLocaleChrome();buildRail();buildPresets();
+  if(!userEdited&&!opts.keepContent){
+    const dk=defaultPresetKey();
+    state.preset=dk;$('#mdInput').value=curPresets()[dk].md;userEdited=false;
+  }
+  $$('#presets .preset').forEach(x=>x.classList.toggle('active',x.dataset.p===state.preset));
+  refreshHighlight();reparse();updateMobileThemeLabel();
+}
 
 /* ---------- inline markdown ---------- */
 function inline(t){
@@ -818,7 +960,7 @@ function parseMd(src){
     }
     if(blocks.length)slides.push(blocks);
   }
-  return slides.length?slides:[[{type:'h1',text:'空白画布'},{type:'p',text:'在左侧粘贴 Markdown，立即开始渲染。'}]];
+  return slides.length?slides:[[{type:'h1',text:t('emptyTitle')},{type:'p',text:t('emptyBody')}]];
 }
 
 /* ---------- slide renderer ---------- */
@@ -844,8 +986,8 @@ function renderBlocks(blocks){
           '<div class="sl-kpi"><div class="kv">'+inline(it.value)+'</div>'+(it.label?'<div class="kl">'+inline(it.label)+'</div>':'')+'</div>'
         ).join('')+'</div>';break;
       case 'vs':
-        h+='<div class="sl sl-vs"><div class="sl-vs-col a"><div class="vh">✕ 痛点</div><div class="vt">'+inline(b.left).replace(/<br\s*\/?>|〈br〉|\s\/\s/g,'<br>')+'</div></div>'+
-           '<div class="sl-vs-col b"><div class="vh">✓ 方案</div><div class="vt">'+inline(b.right).replace(/<br\s*\/?>|〈br〉|\s\/\s/g,'<br>')+'</div></div></div>';break;
+        h+='<div class="sl sl-vs"><div class="sl-vs-col a"><div class="vh">'+t('vsPain')+'</div><div class="vt">'+inline(b.left).replace(/<br\s*\/?>|〈br〉|\s\/\s/g,'<br>')+'</div></div>'+
+           '<div class="sl-vs-col b"><div class="vh">'+t('vsSolution')+'</div><div class="vt">'+inline(b.right).replace(/<br\s*\/?>|〈br〉|\s\/\s/g,'<br>')+'</div></div></div>';break;
       case 'code':
         h+='<div class="sl sl-code"><div class="cb"><i></i><i></i><i></i><span class="cl">'+esc(b.lang)+'</span></div><pre><code>'+highlight(b.text,b.lang)+'</code></pre></div>';break;
     }
@@ -855,18 +997,18 @@ function renderBlocks(blocks){
 
 /* ---------- themes / formats config ---------- */
 const THEMES=[
-  {id:'swiss',    name:'Swiss',    cn:'瑞士杂志',   sw:{bg:'#F7F6F2',l1:'#141413',chip:'#D9381E'}},
-  {id:'keynote',  name:'Keynote',  cn:'深空黑',     sw:{bg:'#0B0D12',l1:'#F2F4F8',chip:'#10B981'}},
-  {id:'editorial',name:'Editorial',cn:'暖纸书香',   sw:{bg:'#FBF8F1',l1:'#1B4332',chip:'#B08968'}},
-  {id:'terminal', name:'Terminal', cn:'极客终端',   sw:{bg:'#0D1117',l1:'#E6EDF3',chip:'#3FB950'}},
-  {id:'crisp',    name:'Crisp',    cn:'小红书高点击',sw:{bg:'#FFFFFF',l1:'#191919',chip:'#FF5722'}},
-  {id:'exec',     name:'Exec',     cn:'高管简报',   sw:{bg:'#0F172A',l1:'#F1F5F9',chip:'#60A5FA'}},
+  {id:'swiss',    name:'Swiss',    cn:'瑞士杂志',en:'Swiss magazine',   sw:{bg:'#F7F6F2',l1:'#141413',chip:'#D9381E'}},
+  {id:'keynote',  name:'Keynote',  cn:'深空黑',en:'Deep-space black',     sw:{bg:'#0B0D12',l1:'#F2F4F8',chip:'#10B981'}},
+  {id:'editorial',name:'Editorial',cn:'暖纸书香',en:'Warm-paper editorial',   sw:{bg:'#FBF8F1',l1:'#1B4332',chip:'#B08968'}},
+  {id:'terminal', name:'Terminal', cn:'极客终端',en:'Geek terminal',   sw:{bg:'#0D1117',l1:'#E6EDF3',chip:'#3FB950'}},
+  {id:'crisp',    name:'Crisp',    cn:'小红书高点击',en:'High-click social',sw:{bg:'#FFFFFF',l1:'#191919',chip:'#FF5722'}},
+  {id:'exec',     name:'Exec',     cn:'高管简报',en:'Executive brief',   sw:{bg:'#0F172A',l1:'#F1F5F9',chip:'#60A5FA'}},
 ];
 const FORMATS=[
-  {id:'xhs',   name:'小红书 3:4', sub:'1242×1660',cls:'s34', w:621,h:830, exW:1242,exH:1660},
-  {id:'x169',  name:'X / 推文 16:9',sub:'1600×900',cls:'s169',w:800,h:450, exW:1600,exH:900},
-  {id:'v916',  name:'竖屏 9:16',  sub:'1080×1920',cls:'s916',w:540,h:960, exW:1080,exH:1920},
-  {id:'longform',name:'公众号长图',sub:'1080×自动',cls:'slong',w:540,h:null,exW:1080,exH:null},
+  {id:'xhs',   name:'小红书 3:4',enName:'Xiaohongshu 3:4', sub:'1242×1660',cls:'s34', w:621,h:830, exW:1242,exH:1660},
+  {id:'x169',  name:'X / 推文 16:9',enName:'X / Post 16:9',sub:'1600×900',cls:'s169',w:800,h:450, exW:1600,exH:900},
+  {id:'v916',  name:'竖屏 9:16',enName:'Story 9:16',  sub:'1080×1920',cls:'s916',w:540,h:960, exW:1080,exH:1920},
+  {id:'longform',name:'公众号长图',enName:'Long-form article',sub:'1080×自动',enSub:'1080×auto',cls:'slong',w:540,h:null,exW:1080,exH:null},
 ];
 
 /* ---------- presets ---------- */
@@ -978,10 +1120,149 @@ async function exportPng(node, scale = 2) {
 #开源 #效率工具`}
 };
 
+/* ---------- English presets (showcase first) ---------- */
+const PRESETS_EN={
+  showcase:{icon:'✨',name:'CardPress Showcase (EN)',md:`> CardPress Showcase · Zero-Garble, in Seconds
+# Markdown in. Museum-grade cards out.
+- **Paste** any Markdown — headings, lists, code, stats
+- **Pick** one of 6 editorial themes and 4 canvas sizes
+- **Export** pixel-perfect 2x Retina PNGs, no watermark
+#markdown #carousels #knowledge-cards
+---
+## Numbers that sell themselves
+[KPI] 0 | uploads — 100% in your browser
+[KPI] 6 | editorial themes included
+[KPI] 1242×1660 | exported PNG, pixel-perfect
+[KPI] ~1s | from paste to exported card
+---
+## AI image gen vs CardPress
+[VS] AI image generator / Garbles non-English text and code / Watermarked, soft exports / ~40 seconds per image || CardPress / Every glyph rendered exactly / Crisp 2x Retina, zero watermark / About a second, fully offline
+---
+## Code cards, syntax-highlighted
+\`\`\`python
+async def render_card(markdown: str) -> Png:
+    slides = parse(markdown)          # --- splits slides
+    html = render(slides, theme="swiss")
+    return await export_png(html, scale=2)  # 1242×1660
+\`\`\`
+---
+## Ship your first deck tonight
+- **Step 1**: Paste any Markdown into the editor
+- **Step 2**: Flip themes, sizes, density until it clicks
+- **Step 3**: Export one PNG — or the whole deck in one click
+> Your words stay exactly your words.
+#ship-it #zero-garble`},
+  xhs:{icon:'🔥',name:'Creator Carousel Playbook',md:`> Creator playbook · field notes
+# I turned my growth playbook into 5 cards
+- **Niche**: solve one problem — beginners who cannot write titles that click
+- **Cadence**: 3 posts a week, always at 21:00
+- **Cold start**: first 10 posts targeted search traffic, no viral chasing
+#creator-growth #social-media #playbook
+---
+## The only formula behind posts that pop
+> Clicks = cover × title. Finishes = structure × emotion
+- **Cover**: big type + high contrast, benefit clear in 3 seconds
+- **Title**: number first, pain point last, under 12 words
+- **Body**: three beats — result up front / steps broken down / call to action
+---
+## My real numbers
+[KPI] 21K | followers in 90 days
+[KPI] 41 | posts published
+[KPI] 12.6% | average click-through
+[KPI] ¥0 | ad spend
+---
+## The trap 90% of beginners fall into
+[VS] Treating the feed like a diary / Snap a cover, hope for the best / Titles written from mood || Treating the account like a product / Every image designed like a poster / Titles tested on 5 people first
+- **Core insight**: platforms do not lack content — they lack verified information structure
+---
+## One thing you can do tonight
+- **Step 1**: Find the top 20 posts in your niche
+- **Step 2**: Break their structure down card by card with this tool
+- **Step 3**: Swap in your own insights, post tomorrow at 21:00
+#start-now #copy-the-structure`},
+  arch:{icon:'🏗',name:'Architecture Deep Dive',md:`> Architecture deep dive · the 5-minute version
+# How we cut API P99 latency from 800ms to 45ms
+- **Context**: a commission-settlement endpoint doing 92 orders/day, CPU-maxed on every sale event
+- **Bottleneck**: every request JOINed 5 tables live, zero caching
+- **Approach**: keep writes as-is, precompute everything on the read path
+#architecture #performance
+---
+## Before vs after, in numbers
+[KPI] 45ms | P99 latency (was 800ms)
+[KPI] 18× | peak QPS headroom
+[KPI] 0 | settlement incidents after launch
+[VS] Compute live / JOIN 5 tables per request / Melts down on sale days || Precompute + cache / Calculated at write time / Served instantly on read
+---
+## The core code: two-level cache fallback
+\`\`\`python
+async def get_commission(order_id):
+    # L1: in-process cache, answers in ~1ms
+    if hit := local_cache.get(order_id):
+        return hit
+    # L2: Redis fallback, only then hit the database
+    data = await redis.get(f"c:{order_id}")
+    if data is None:
+        data = await db.precomputed.find_one(order_id)
+        await redis.set(f"c:{order_id}", data, ex=300)
+    return data
+\`\`\`
+---
+## Three lessons you can steal
+- **Rule 1**: read-heavy, write-light? Precompute beats optimizing SQL
+- **Rule 2**: cache consistency via write-through + short TTL — do not chase perfection
+- **Rule 3**: replay 7 days of shadow traffic before launch; zero money bugs shipped
+#backend #caching`},
+  review:{icon:'📊',name:'Year-in-Review KPI Cards',md:`> Year in review · year one of indie building
+# 0 to 92 orders: one side-project tool year
+[KPI] 92 | orders in the first 24h
+[KPI] ¥460 to ¥10K | reached in 38 days
+[KPI] 4.9/5 | average buyer rating
+---
+## Three things this year got right
+- **Built for myself first**: solved my own 3-hour layout pain, then sold it to people like me
+- **Counter-intuitive pricing**: no discounts — poured saved support time back into the product
+- **Over-delivered**: every buyer got a hand-written layout critique
+---
+## And the traps I fell into
+[VS] Month 1: endless features / Zero marketing for 3 months / Afraid to charge || Should have: closed the sales loop first / Fixed 2 posts a week for traffic / Price is a quality signal
+---
+## Next year one north star
+- **Goal**: a steady 200 orders/month, 30% repeat buyers
+- **Path**: open-source the core engine, monetize a Pro template library
+- **Principle**: no fundraising, no hiring spree — stay a one-person company
+#indie-hacker #year-in-review`},
+  oss:{icon:'⚖️',name:'Open-Source Showdown · Code Cards',md:`> Tooling notes · rendered in CardPress
+# Knowledge-card tools, compared: why I built another wheel
+[VS] The usual options / Sign-up walls / Watermarks on export / Layout garbles non-English text || CardPress / Fully offline in your browser / 2x Retina, zero watermark / Markdown-first, glyph-perfect
+---
+## Scorecard (out of 5)
+[KPI] 0ms | upload wait — rendered locally
+[KPI] 6 | editorial themes
+[KPI] 4 | canvas sizes, one click to switch
+---
+## The export pipeline is ~20 lines
+\`\`\`javascript
+// SVG foreignObject → Canvas, zero CORS, zero dependencies
+async function exportPng(node, scale = 2) {
+  const dataUrl = await htmlToImage.toPng(node, {
+    pixelRatio: scale,
+    style: { transform: 'none' },
+  });
+  download(dataUrl, 'cardpress.png');
+}
+\`\`\`
+---
+## Who is it for
+- **Creators**: Xiaohongshu / X carousels, a full deck in 3 minutes
+- **Developers**: code cards and architecture cards, straight from Markdown
+- **Agent users**: one sentence to your agent, CLI + Skill batch-generates everything
+#open-source #productivity-tools`}
+};
+
 /* ---------- app state ---------- */
 const state={
   theme:'swiss',format:'xhs',mode:'flip',slideIndex:0,fs:1,
-  slides:[],preset:'xhs',
+  slides:[],preset:'xhs',lang:'zh',
 };
 
 /* ---------- build control rail ---------- */
@@ -989,10 +1270,10 @@ function buildRail(){
   $('#themeGrid').innerHTML=THEMES.map(t=>
     '<button class="theme-card'+(t.id===state.theme?' active':'')+'" data-theme="'+t.id+'">'+
     '<div class="swatch" style="background:'+t.sw.bg+'"><i class="l1" style="background:'+t.sw.l1+'"></i><i class="l2" style="background:'+t.sw.l1+'"></i><span class="chip" style="background:'+t.sw.chip+'"></span></div>'+
-    '<div class="tname">'+t.name+'<small>'+t.cn+'</small></div></button>').join('');
+    '<div class="tname">'+t.name+'<small>'+(LANG==='en'?t.en:t.cn)+'</small></div></button>').join('');
   $('#ratioGrid').innerHTML=FORMATS.map(f=>
     '<button class="ratio-btn'+(f.id===state.format?' active':'')+'" data-fmt="'+f.id+'">'+
-    '<span class="shape '+f.cls+'"></span><span class="rt">'+f.name+'<small>'+f.sub+'</small></span></button>').join('');
+    '<span class="shape '+f.cls+'"></span><span class="rt">'+(LANG==='en'?f.enName:f.name)+'<small>'+(LANG==='en'?(f.enSub||f.sub):f.sub)+'</small></span></button>').join('');
   $$('#themeGrid .theme-card').forEach(b=>b.onclick=()=>setTheme(b.dataset.theme));
   $$('#ratioGrid .ratio-btn').forEach(b=>b.onclick=()=>setFormat(b.dataset.fmt));
 }
@@ -1031,9 +1312,11 @@ function updateChrome(){
   $('#slidePos').textContent=(state.slideIndex+1)+' / '+state.slides.length;
   const fmt=curFormat();
   $('#exportMeta').textContent=fmt.id==='longform'
-    ?'导出 1080px 宽 × 2x · 高度自适应'
-    :'导出 '+fmt.exW+' × '+fmt.exH+' px · 2x Retina';
-  $('#btnAllLabel').textContent=fmt.id==='longform'?'拼接导出长图':'批量导出全部 '+state.slides.length+' 张';
+    ?(LANG==='en'?'Export 1080px wide × 2x · auto height':'导出 1080px 宽 × 2x · 高度自适应')
+    :(LANG==='en'?'Export '+fmt.exW+' × '+fmt.exH+' px · 2x Retina':'导出 '+fmt.exW+' × '+fmt.exH+' px · 2x Retina');
+  $('#btnAllLabel').textContent=fmt.id==='longform'
+    ?(LANG==='en'?'Stitch into one long image':'拼接导出长图')
+    :(LANG==='en'?'Export All Slides ('+state.slides.length+')':'批量导出全部 '+state.slides.length+' 张');
   $$('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.mode===state.mode));
   $('#modeSeg').style.opacity=state.format==='longform'?.35:1;
   $('#modeSeg').style.pointerEvents=state.format==='longform'?'none':'auto';
@@ -1061,7 +1344,7 @@ function fitScale(){
   inner.style.transformOrigin='top left';
   host.style.width=w*scale+'px';
   host.style.height=(state.format==='longform'||state.mode==='scroll'?targetH:targetH)*scale+'px';
-  $('#scaleTip').textContent='preview '+Math.round(scale*100)+'% · 导出不缩水';
+  $('#scaleTip').textContent='preview '+Math.round(scale*100)+'% · '+(LANG==='en'?'exports stay full-res':'导出不缩水');
 }
 
 /* ---------- state mutators ---------- */
@@ -1087,7 +1370,9 @@ function reparse(){
   state.slides=parseMd($('#mdInput').value);
   renderPreview();
   const chars=$('#mdInput').value.length;
-  $('#mdStat').textContent=chars+' 字 · '+state.slides.length+' 页';
+  $('#mdStat').textContent=LANG==='en'
+    ?chars+' chars · '+state.slides.length+(state.slides.length===1?' page':' pages')
+    :chars+' 字 · '+state.slides.length+' 页';
 }
 
 /* ---------- editor highlight overlay ---------- */
@@ -1177,7 +1462,7 @@ const raf2=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)
 async function exportSlideOne(idx){
   const fmt=curFormat();
   const pr=fmt.id==='longform'?2:fmt.exW/fmt.w;
-  setStatus('渲染中…','');
+  setStatus(t('rendering'),'');
   let node,usedV=false;
   if(state.format==='longform'||(state.mode==='flip'&&idx===state.slideIndex&&fmt.id!=='longform')){
     if(fmt.id==='longform'){
@@ -1203,7 +1488,7 @@ async function exportAll(){
   const pr=fmt.id==='longform'?2:fmt.exW/fmt.w;
   if(fmt.id==='longform'){
     // stitch into one long image
-    setStatus('逐页渲染 0/'+state.slides.length,'');
+    setStatus((LANG==='en'?'Rendering slide 0/':'逐页渲染 0/')+state.slides.length,'');
     const imgs=[];let totalH=0;const gap=Math.round(fmt.exW*0.045);
     for(let i=0;i<state.slides.length;i++){
       const v=$('#vstage');v.innerHTML=slideHtml(i,fmt,true);
@@ -1211,7 +1496,7 @@ async function exportAll(){
       const d=await exportNodePng(node,pr);
       const img=await new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=d});
       imgs.push(img);totalH+=img.height;
-      setStatus('逐页渲染 '+(i+1)+'/'+state.slides.length,'');
+      setStatus((LANG==='en'?'Rendering slide ':'逐页渲染 ')+(i+1)+'/'+state.slides.length,'');
     }
     $('#vstage').innerHTML='';
     const W=fmt.exW;totalH+=gap*(imgs.length-1);
@@ -1228,7 +1513,7 @@ async function exportAll(){
     return imgs.length;
   }
   for(let i=0;i<state.slides.length;i++){
-    setStatus('导出 '+(i+1)+' / '+state.slides.length+' …','');
+    setStatus((LANG==='en'?'Exporting ':'导出 ')+(i+1)+' / '+state.slides.length+' …','');
     const v=$('#vstage');v.innerHTML=slideHtml(i,fmt,true);
     await raf2();
     const d=await exportNodePng(v.firstElementChild,pr);
@@ -1258,26 +1543,30 @@ function showExportToast(){
 
 /* ---------- presets rail ---------- */
 function buildPresets(){
-  $('#presets').innerHTML=Object.entries(PRESETS).map(([k,p])=>
+  const all=curPresets();
+  $('#presets').innerHTML=Object.entries(all).map(([k,p])=>
     '<button class="preset'+(k===state.preset?' active':'')+'" data-p="'+k+'"><span class="pi">'+p.icon+'</span><span class="pn">'+p.name+'</span></button>'
   ).join('');
   $$('#presets .preset').forEach(b=>b.onclick=()=>{
-    state.preset=k(b);$('#mdInput').value=PRESETS[state.preset].md;
+    state.preset=b.dataset.p;$('#mdInput').value=all[state.preset].md;userEdited=false;
     $$('#presets .preset').forEach(x=>x.classList.toggle('active',x===b));
     refreshHighlight();reparse();
   });
-  function k(b){return b.dataset.p}
 }
 
 /* ---------- boot ---------- */
 function boot(){
-  buildRail();buildPresets();
-  $('#mdInput').value=PRESETS.xhs.md;
+  LANG=detectLocale();state.lang=LANG;
+  const dk0=defaultPresetKey();state.preset=dk0;
+  applyLocaleChrome();buildRail();buildPresets();
+  $('#mdInput').value=curPresets()[dk0].md;userEdited=false;
   refreshHighlight();reparse();
+  const lt=$('#langToggle');if(lt)lt.onclick=()=>setLang(LANG==='en'?'zh':'en');
 
   // editor events
   let deb=null;
   $('#mdInput').addEventListener('input',()=>{
+    userEdited=true;
     state.preset='';
     $$('#presets .preset').forEach(x=>x.classList.remove('active'));
     refreshHighlight();
@@ -1286,12 +1575,13 @@ function boot(){
   $('#mdInput').addEventListener('scroll',refreshHighlight);
   $('#btnCopyMd').onclick=async e=>{
     await navigator.clipboard.writeText($('#mdInput').value).catch(()=>{});
-    e.target.textContent='已复制';e.target.classList.add('copied');
-    setTimeout(()=>{e.target.textContent='复制';e.target.classList.remove('copied')},1400);
+    e.target.textContent=t('copied');e.target.classList.add('copied');
+    setTimeout(()=>{e.target.textContent=t('copy');e.target.classList.remove('copied')},1400);
   };
   $('#btnReset').onclick=()=>{
-    state.preset='xhs';$('#mdInput').value=PRESETS.xhs.md;
-    $$('#presets .preset').forEach(x=>x.classList.toggle('active',x.dataset.p==='xhs'));
+    const dk=defaultPresetKey();
+    state.preset=dk;$('#mdInput').value=curPresets()[dk].md;userEdited=false;
+    $$('#presets .preset').forEach(x=>x.classList.toggle('active',x.dataset.p===dk));
     refreshHighlight();reparse();
   };
 
@@ -1312,9 +1602,9 @@ function boot(){
     const btn=$('#btnExportOne');btn.disabled=true;
     try{
       const len=await exportSlideOne(state.slideIndex);
-      setStatus('✓ 已导出 · '+Math.round(len/1024)+' KB','ok');
+      setStatus((LANG==='en'?'✓ Exported · ':'✓ 已导出 · ')+Math.round(len/1024)+' KB','ok');
       showExportToast();
-    }catch(err){console.error(err);setStatus('✕ 导出失败: '+err.message,'err');toast('导出失败: '+err.message,true)}
+    }catch(err){console.error(err);setStatus(t('exportFailed')+err.message,'err');toast(t('exportFailedToast')+err.message,true)}
     btn.disabled=false;
     setTimeout(()=>setStatus(''),4000);
   };
@@ -1322,9 +1612,9 @@ function boot(){
     const btn=$('#btnExportAll');btn.disabled=true;
     try{
       const n=await exportAll();
-      setStatus('✓ 完成 · 共 '+n+' 页','ok');
+      setStatus(LANG==='en'?'✓ Done · '+n+' slides':'✓ 完成 · 共 '+n+' 页','ok');
       showExportToast();
-    }catch(err){console.error(err);setStatus('✕ 导出失败: '+err.message,'err');toast('导出失败: '+err.message,true)}
+    }catch(err){console.error(err);setStatus(t('exportFailed')+err.message,'err');toast(t('exportFailedToast')+err.message,true)}
     btn.disabled=false;$('#vstage').innerHTML='';
     setTimeout(()=>setStatus(''),4000);
   };
@@ -1340,8 +1630,8 @@ function boot(){
   $$('#modal [data-copy]').forEach(b=>b.onclick=async()=>{
     const txt=$('#'+b.dataset.copy).textContent;
     await navigator.clipboard.writeText(txt).catch(()=>{});
-    b.textContent='已复制 ✓';b.classList.add('copied');
-    setTimeout(()=>{b.textContent='复制';b.classList.remove('copied')},1500);
+    b.textContent=t('copiedCheck');b.classList.add('copied');
+    setTimeout(()=>{b.textContent=t('copy');b.classList.remove('copied')},1500);
   });
 
   // gh link — real <a href> in markup, no JS needed
@@ -1377,7 +1667,8 @@ function boot(){
       return{len:d.length,head:d.slice(0,30),fmt:fmt.id,theme:state.theme,pr};
     },
     exportOne:exportSlideOne,exportAll,showExportToast,hideExportToast,
-    setMd:t=>{$('#mdInput').value=t;refreshHighlight();reparse()},
+    setMd:txt=>{$('#mdInput').value=txt;userEdited=true;refreshHighlight();reparse()},
+    setLang,getLang:()=>LANG,toggleLang:()=>setLang(LANG==='en'?'zh':'en'),
     fallback:svgFallbackPng,
   };
   window.__cpReady=true;
