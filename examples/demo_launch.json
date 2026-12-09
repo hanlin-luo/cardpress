@@ -1,0 +1,50 @@
+{
+  "title": "cardpress 爆款图文卡片渲染引擎",
+  "brand": "CARDPRESS",
+  "date": "v1.0 LAUNCH",
+  "theme": "crisp",
+  "ratio": "3:4",
+  "cards": [
+    {
+      "type": "cover",
+      "eyebrow": "NEW LAUNCH",
+      "title": "让 AI 生成的图文卡片，不再像 AI 生成的",
+      "subtitle": "cardpress —— 给任何 AI Agent 装上出版级排版引擎：小红书、X、公众号、抖音一键出图",
+      "author": "cardpress",
+      "tags": ["AI 工具", "图文排版", "效率神器"]
+    },
+    {
+      "type": "bullets",
+      "kicker": "WHY IT MATTERS",
+      "title": "你可能也踩过这三个坑",
+      "items": [
+        {"title": "AI 生图，中文全是乱码", "desc": "即梦、Midjourney 生成的海报文字几乎没法直接用，改字等于重做。"},
+        {"title": "轮播图页页长得不一样", "desc": "每张单独生成，配色字体全靠运气，品牌感碎一地。"},
+        {"title": "手动截图排版一下午", "desc": "让 AI 写 HTML 再截图，溢出、换行、丑标点轮番折磨人。"}
+      ]
+    },
+    {
+      "type": "bullets",
+      "kicker": "WHAT YOU GET",
+      "title": "cardpress 一次全解决",
+      "items": [
+        {"icon": "6", "title": "六套杂志级主题", "desc": "瑞士版式、苹果发布会、文艺印刷、极客终端、小红书爆款、麦肯锡商务。"},
+        {"icon": "8", "title": "八种语义卡片", "desc": "封面、数据 KPI、要点、对比、代码、时间线、金句、行动清单。"},
+        {"icon": "4", "title": "四个平台画幅", "desc": "小红书 1242×1660、X 1600×900、公众号长图、抖音 1080×1920。"},
+        {"icon": "0", "title": "零依赖一键渲染", "desc": "纯 Python 标准库，不装任何包，自动调用本机浏览器出 2x 高清图。"}
+      ]
+    },
+    {
+      "type": "checklist",
+      "kicker": "HOW TO USE",
+      "title": "三步出图，快过泡一杯咖啡",
+      "items": [
+        {"text": "对任意 AI Agent 说：用 cardpress 做一套图", "done": true, "desc": "Claude Code / Cursor / Codex / 豆包 / 千问全兼容"},
+        {"text": "Agent 自动写 JSON 并调用渲染脚本", "done": true, "desc": "内置溢出检测，超长内容自动分页"},
+        {"text": "拿到像素精准的 Retina PNG 直接发布"}
+      ],
+      "cta": "现在就把这套引擎装进你的 AI 工作流",
+      "cta_sub": "cardpress v1.0 —— 爆款图文卡片与轮播图渲染引擎"
+    }
+  ]
+}
