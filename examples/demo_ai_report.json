@@ -1,0 +1,76 @@
+{
+  "title": "2026 AI Agent 工程化落地指南",
+  "brand": "AGENT NOTES",
+  "date": "2026.12",
+  "theme": "swiss",
+  "ratio": "3:4",
+  "cards": [
+    {
+      "type": "cover",
+      "eyebrow": "ENGINEERING REPORT",
+      "title": "2026 AI Agent 工程化落地指南",
+      "subtitle": "从玩具 Demo 到生产系统：一线团队验证过的五步走方法论",
+      "author": "Agent 工程笔记",
+      "tags": ["AI Agent", "工程化", "LLM OPS"]
+    },
+    {
+      "type": "kpi",
+      "kicker": "KEY METRICS",
+      "title": "上线 90 天后的真实数据",
+      "stats": [
+        {"value": "87%", "label": "任务自动完成率", "delta": "上线前仅 31%"},
+        {"value": "-64%", "label": "人工审核工时", "delta": "每周节省 26 小时"},
+        {"value": "0.3%", "label": "严重错误率", "delta": "全部可追溯回滚"}
+      ],
+      "chart": {
+        "type": "bar",
+        "items": [
+          {"label": "客服工单", "value": 92, "display": "92%"},
+          {"label": "数据周报", "value": 85, "display": "85%"},
+          {"label": "代码评审", "value": 71, "display": "71%"},
+          {"label": "竞品监控", "value": 66, "display": "66%"}
+        ]
+      },
+      "takeaway": "结论：结构化、可校验的任务先自动化，开放式创作类任务仍然需要人。"
+    },
+    {
+      "type": "compare",
+      "kicker": "BEFORE / AFTER",
+      "title": "玩具 Demo 与生产系统的分水岭",
+      "left_badge": "玩具 DEMO",
+      "right_badge": "生产系统",
+      "left": {
+        "title": "单次提示词硬撑",
+        "points": ["一个超长 prompt 包打天下", "失败只能重跑，无法恢复", "输出格式靠运气", "没有日志，出错即黑盒"]
+      },
+      "right": {
+        "title": "确定性管线编排",
+        "points": ["任务拆成可验证的小步骤", "每步有检查点与重试策略", "Schema 校验约束输出", "全链路日志可回放审计"]
+      },
+      "verdict": "工程化的本质：把概率性问题转化为确定性流程。"
+    },
+    {
+      "type": "code",
+      "kicker": "IMPLEMENTATION",
+      "title": "最小可运行的任务校验闭环",
+      "lang": "python",
+      "filename": "agent_loop.py",
+      "code": "def run_task(task, max_retry=3):\n    \"\"\"每个步骤都必须通过 schema 校验\"\"\"\n    for attempt in range(max_retry):\n        result = agent.execute(task)\n        errors = validate(result, task.schema)\n        if not errors:\n            checkpoint.save(result)  # 可回滚\n            return result\n        task.feedback = errors  # 把错误喂回去\n    escalate_to_human(task)",
+      "notes": ["**校验先行**：没有 schema 约束的输出不进生产", "**错误即反馈**：校验失败信息直接作为下一轮上下文", "**人工兜底**：重试耗尽后升级人工，而不是静默失败"]
+    },
+    {
+      "type": "checklist",
+      "kicker": "ACTION ITEMS",
+      "title": "本周就可以开始的五件事",
+      "items": [
+        {"text": "盘点业务中重复性最高的 3 个流程", "done": true, "desc": "从高频、规则明确的任务入手"},
+        {"text": "为每个流程写下成功标准", "done": true, "desc": "无法定义“做对”的任务先不做"},
+        {"text": "把大 prompt 拆成 3-5 个校验步骤"},
+        {"text": "接入结构化日志，记录每次决策"},
+        {"text": "设定人工升级阈值并演练一次"}
+      ],
+      "cta": "收藏这份指南，转发给正在做 Agent 的同事",
+      "cta_sub": "评论区扣「指南」领取完整版 checklist"
+    }
+  ]
+}
