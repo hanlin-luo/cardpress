@@ -1,6 +1,6 @@
 # CardPress — 零乱码知识卡片与轮播图渲染引擎
 
-> **在线免费直接使用**：👉 **[https://hanlin-luo.github.io/cardpress/](https://hanlin-luo.github.io/cardpress/)**（纯浏览器离线渲染，零上传、零跨域，一键导出 2x Retina 高清 PNG）
+> **在线免费直接使用 / Live Web Studio**：👉 **[中文版](https://hanlin-luo.github.io/cardpress/)** · **[English](https://hanlin-luo.github.io/cardpress/?lang=en)**（纯浏览器离线渲染，零上传、零跨域，一键导出 2x Retina 高清 PNG）
 
 ![CardPress Web Studio](demos/studio_preview.png)
 
