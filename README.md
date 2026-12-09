@@ -48,7 +48,9 @@ python3 scripts/render_cards.py examples/demo_ai_report.json --theme keynote --r
 python3 scripts/self_test.py
 ```
 
-也可以直接到 [Releases](https://github.com/hanlin-luo/cardpress/releases) 下载打包好的 `cardpress-v1.0.0.zip` 安装为本地 Agent Skill。
+也可以直接到 [Releases](https://github.com/hanlin-luo/cardpress/releases) 下载打包好的 `cardpress-v1.0.0.zip` 安装为本地 Agent Skill，或通过 **支付宝 SkillPay 官方商店**一键在 WorkBuddy / 豆包工作 / 千问办公 / Claude Code / Codex / Cursor 中购买安装：
+
+- **支付宝 SkillPay 商店（¥6.9 买断，已过 AI 付安全扫描）**：[CardPress 知识卡片渲染引擎](https://skillpay.alipay.com/user/product?merchantId=2088402558151797&productId=P0806000216888103) · [CardPress Lab 公开货架（全 4 款 Skill）](https://skillpay.alipay.com/public/cardpress-lab)
 
 ---
 
